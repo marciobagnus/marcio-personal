@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name }],
   keywords: [
     "Marcio Bagnus",
-    "Backend Software Engineer",
+    "Software Engineer",
     "Java",
     "Spring Boot",
-    "Go",
-    ".NET",
-    "Córdoba",
+    "C#/.NET",
+    "Industrial Software",
+    "Applied AI",
   ],
   robots: { index: isIndexable, follow: isIndexable },
   verification: {
@@ -30,13 +30,21 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "es_AR",
+    alternateLocale: "en_US",
     siteName: profile.name,
     title: baseTitle,
     description: profile.description,
     ...(siteUrl
       ? {
           url: siteUrl,
-          images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+          images: [
+            {
+              url: "/opengraph-image",
+              width: 1200,
+              height: 630,
+              alt: "Marcio Bagnus · Software Engineer · Industrial Software & Applied AI",
+            },
+          ],
         }
       : {}),
   },

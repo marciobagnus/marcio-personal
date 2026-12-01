@@ -1,39 +1,44 @@
+import { es } from "./i18n/es";
+
 // Contact and professional facts are shared between languages.
-// description/tagline remain Spanish for existing SEO consumers.
 export const profile = {
   name: "Marcio Bagnus",
   email: "marciobagnus@gmail.com",
   location: "Córdoba, Argentina",
   github: "https://github.com/marciobagnus",
   linkedin: "https://www.linkedin.com/in/marciobagnus/",
-  description:
-    "Backend Software Engineer con +8 años en Java, Go y .NET. Mercado Libre, software CAD/CAM en Italia y sector público. Ciudadanía italiana (UE).",
+  description: es.seo.description,
   tagline: "Ingeniería con mirada humana.",
 };
 export const experience = [
   {
     id: "bagnus",
-    date: "2024 — 2026",
+    start: "2026-09",
+    end: "2026-11",
     company: "Máquinas Bagnus",
   },
   {
     id: "libellula",
-    date: "2023",
+    start: "2023-07",
+    end: "2023-12",
     company: "Libellula Software",
   },
   {
     id: "mercadolibre",
-    date: "2021 — 2023",
+    start: "2021-09",
+    end: "2023-01",
     company: "Mercado Libre",
   },
   {
     id: "municipality",
-    date: "2016 — 2021",
-    company: "Municipalidad de Córdoba",
+    start: "2016-08",
+    end: "2021-03",
+    company: "Municipalidad de Córdoba / CIDS",
   },
   {
     id: "iveco",
-    date: "2012 — 2014",
+    start: "2012-08",
+    end: "2014-01",
     company: "Iveco",
   },
 ] as const;

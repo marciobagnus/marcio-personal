@@ -12,6 +12,8 @@ import {
 import { es } from "@/content/i18n/es";
 import { en } from "@/content/i18n/en";
 import type { Dictionary, Language } from "@/content/i18n/types";
+import { usePathname } from "next/navigation";
+import { getLocalizedMetadata } from "@/lib/metadata";
 import {
   documentLanguages,
   isLanguage,
@@ -86,9 +88,67 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     <LanguageContext.Provider
       value={{ language, copy: dictionaries[language], setLanguage }}
     >
+      <LanguageMetadata language={language} copy={dictionaries[language]} />
       {children}
     </LanguageContext.Provider>
   );
+}
+
+function LanguageMetadata({
+  language,
+  copy,
+}: {
+  language: Language;
+  copy: Dictionary;
+}) {
+  const pathname = usePathname();
+  useEffect(() => {
+    const { title, description } = getLocalizedMetadata(pathname, copy);
+    const entries = [
+      ["name", "description", description],
+      ["name", "twitter:title", title],
+      ["name", "twitter:description", description],
+      ["property", "og:title", title],
+      ["property", "og:description", description],
+      ["property", "og:locale", language === "es" ? "es_AR" : "en_US"],
+      [
+        "property",
+        "og:locale:alternate",
+        language === "es" ? "en_US" : "es_AR",
+      ],
+    ];
+    const applyMetadata = () => {
+      if (document.title !== title) document.title = title;
+      for (const [attribute, key, value] of entries) {
+        const existing = document.head.querySelectorAll<HTMLMetaElement>(
+          `meta[${attribute}="${key}"]`,
+        );
+        if (existing.length) {
+          existing.forEach((meta) => {
+            if (meta.content !== value) meta.content = value;
+          });
+        } else {
+          const meta = document.createElement("meta");
+          meta.setAttribute(attribute, key);
+          meta.content = value;
+          document.head.append(meta);
+        }
+      }
+    };
+    applyMetadata();
+    // Next can finish reconciling its static Spanish head after hydration or a
+    // route change. Reapply this preference only when head values actually differ.
+    const observer = new MutationObserver(applyMetadata);
+    observer.observe(document.head, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ["content"],
+    });
+    return () => observer.disconnect();
+  }, [language, copy, pathname]);
+  return null;
 }
 
 export function useLanguage() {

@@ -15,6 +15,15 @@ export function ProjectContent({ project }: { project: Project }) {
     ],
     copy,
   );
+  const sections = [
+    { title: copy.projectPage.sections[0], text: p.challenge },
+    { title: copy.projectPage.objectives, text: p.caseStudy.objectives },
+    { title: copy.projectPage.sections[1], text: p.approach },
+    ...p.caseStudy.details,
+    { title: copy.projectPage.validation, text: p.caseStudy.validation },
+    { title: copy.projectPage.sections[2], text: p.learnings },
+    { title: copy.projectPage.status, text: p.caseStudy.status },
+  ];
   return (
     <main id="contenido" className="case-page container">
       <div id="inicio" />
@@ -35,13 +44,8 @@ export function ProjectContent({ project }: { project: Project }) {
       <ProjectArt kind={p.visual} large />
       <p className="art-disclaimer">{copy.projectPage.illustration}</p>
       <div className="case-content">
-        {[
-          ["01", copy.projectPage.sections[0], p.challenge],
-          ["02", copy.projectPage.sections[1], p.approach],
-          ["03", copy.projectPage.sections[2], p.learnings],
-        ].map(([n, title, text]) => (
-          <section key={n}>
-            <span className="eyebrow">{n} /</span>
+        {sections.map(({ title, text }) => (
+          <section key={title}>
             <div>
               <h2>{title}</h2>
               <p>{text}</p>
@@ -58,7 +62,7 @@ export function ProjectContent({ project }: { project: Project }) {
               event="outbound_click"
               properties={{ target: p.slug, placement: "case_github" }}
             >
-              {copy.projectPage.repo} <Arrow diagonal />
+              {copy.projectPage.repo}
             </TrackedLink>
           ) : (
             <p>{copy.projectPage.private}</p>
@@ -72,7 +76,7 @@ export function ProjectContent({ project }: { project: Project }) {
               event="outbound_click"
               properties={{ target: p.slug, placement: "case_website" }}
             >
-              {copy.projectPage.website} <Arrow diagonal />
+              {copy.projectPage.website}
             </TrackedLink>
           )}
           <TrackedLink
@@ -81,7 +85,7 @@ export function ProjectContent({ project }: { project: Project }) {
             event="contact_click"
             properties={{ channel: "section", placement: "case" }}
           >
-            {copy.projectPage.contact} <Arrow />
+            {copy.projectPage.contact}
           </TrackedLink>
         </div>
       </div>

@@ -26,12 +26,20 @@ export async function generateMetadata({
       title: es.projects[project.slug].title,
       description: es.projects[project.slug].summary,
       type: "article",
+      locale: "es_AR",
+      alternateLocale: "en_US",
       ...(siteUrl
         ? {
             url: absoluteUrl(`/proyectos/${slug}`),
             images: [absoluteUrl("/opengraph-image")],
           }
         : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: es.projects[project.slug].title,
+      description: es.projects[project.slug].summary,
+      ...(siteUrl ? { images: [absoluteUrl("/opengraph-image")] } : {}),
     },
   };
 }
