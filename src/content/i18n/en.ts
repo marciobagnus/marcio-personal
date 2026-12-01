@@ -82,8 +82,8 @@ export const en: Dictionary = {
       title: "From a problem",
       emphasis: "to something tangible.",
       note: [
-        "Industry, hardware and backend.",
-        "Real problems, considered decisions.",
+        "Industry, backend and academic AI.",
+        "Each project, with its context and scope.",
       ],
       more: "More experiments, code and learning.",
       github: "My GitHub profile",
@@ -132,8 +132,8 @@ export const en: Dictionary = {
         {
           title: "Artificial Intelligence",
           status: "University studies in progress",
-          text: "Bachelor’s degree in Artificial Intelligence at UTN-FRC. Interested in machine learning, computer vision and their applications to production challenges.",
-          evidence: "Ongoing academic development",
+          text: "Bachelor’s degree in Artificial Intelligence in progress at UTN-FRC. Group assignments in image processing with Fiji / ImageJ, and NLP and machine learning with Orange Data Mining, Voyant Tools and AntConc. Segmentation, pixel-based measurement, TF-IDF, SBERT and experimental evaluation.",
+          evidence: "Ongoing academic studies · group coursework projects",
         },
         {
           title: "Industry 4.0",
@@ -171,6 +171,7 @@ export const en: Dictionary = {
       Backend: "Backend",
       IoT: "IoT",
       Exploración: "Exploration",
+      "IA académica": "Academic AI",
     },
     count: "projects",
     caseLink: "View case study:",
@@ -184,20 +185,21 @@ export const en: Dictionary = {
     Trilateración: "Trilateration",
     Robótica: "Robotics",
     Simulación: "Simulation",
+    "Visión artificial": "Computer vision",
+    "Metrología en píxeles": "Pixel-based metrology",
   },
   projectPage: {
     back: "← All projects",
     illustration: "Conceptual project illustration.",
     sections: ["The problem", "The approach", "What I learned"],
     repo: "Explore the repository",
-    private:
-      "The code for this project is private. We can talk about the approach.",
     website: "Open website / demo",
     contact: "Let’s talk",
     next: "KEEP EXPLORING",
     objectives: "Goals and requirements",
     validation: "Testing and validation",
     status: "Current status",
+    unavailable: "A public repository is not currently available.",
   },
   art: {
     api: "GO / REST API",
@@ -212,6 +214,11 @@ export const en: Dictionary = {
     quasar: "Three signals. One meeting point.",
     esp32: "One browser. A physical world.",
     robot: "3 DOF / endless questions",
+    vision: "Observe. Separate. Measure.",
+    nlp: "From text to a category.",
+    text: "TEXT",
+    vectors: "VECTORS",
+    classification: "CLASS",
   },
   footer: {
     made: "Made with care. And curiosity.",
@@ -418,6 +425,72 @@ export const en: Dictionary = {
           "An academic simulation project in Octave. Its scope is mathematical and visual; it does not imply control of a real industrial robot.",
       },
     },
+    "computer-vision-metrology": {
+      title: "Computer Vision & Optical Metrology",
+      eyebrow: "ACADEMIC AI · UTN-FRC",
+      year: "Group coursework project",
+      summary:
+        "Object detection, segmentation, counting and geometric measurement with Fiji / ImageJ. A group image-processing assignment whose reported results are limited to one static image.",
+      challenge:
+        "A group coursework project completed in {year} for the Bachelor’s degree in Artificial Intelligence at UTN-FRC. The task was to identify and separate objects in an image, count them and describe their geometry while accounting for photometric conditions and processing parameters.",
+      approach:
+        "The assignment combines photometric diagnosis and histogram analysis with grayscale conversion, comparisons of median and Gaussian filters, CLAHE contrast enhancement and Otsu segmentation. Morphological operations, Fill Holes, Opening and Watershed support studying object separation before measurement in Fiji / ImageJ.",
+      learnings:
+        "Preprocessing and segmentation parameters affect both object counts and measured geometry. Comparing alternatives and documenting experimental conditions are part of reproducibility. Results from a specific image need further validation before they can be extended to other settings.",
+      caseStudy: {
+        objectives:
+          "Detect, segment and count objects; extract area, perimeter, centroid and circularity; and experimentally compare filters, thresholds and parameters. The scope is a group academic study using Fiji / ImageJ.",
+        details: [
+          {
+            title: "Reported results and units",
+            text: "The original 1200 × 1600-pixel image contained 12 objects, all of which were detected, with a mean circularity of 0.905. Measurements use pixel units: area in px², and perimeter and centroid coordinates in px. Circularity is dimensionless. These results describe that image and configuration; they do not establish physical accuracy or generalisable performance.",
+          },
+          {
+            title: "Potential applications",
+            text: "The techniques studied could support future exploration of visual inspection, component counting, metrology and industrial quality control. Applying them in those settings would require calibration, images representative of operating conditions and further validation.",
+          },
+        ],
+        validation:
+          "Filters, thresholds and parameters were compared on one specific static image. Experimental evaluation and reproducibility are limited to that setting. No evidence is presented here of production-line validation, calibration to physical units or performance on unseen images.",
+        status:
+          "A 2026 group coursework project within the Bachelor’s degree in Artificial Intelligence at UTN-FRC. Tools used: Fiji / ImageJ. The published scope is academic, with pixel-based measurements on the image studied.",
+      },
+    },
+    "nlp-ticket-classification": {
+      title: "Intelligent Ticket Classification",
+      eyebrow: "ACADEMIC AI · UTN-FRC",
+      year: "Group coursework project",
+      summary:
+        "Banking ticket classification using NLP, vector representations and machine learning. A group assignment based on a 1,000-record corpus, including an audit of its methodological limitations.",
+      challenge:
+        "A group coursework project completed in {year} for the Bachelor’s degree in Artificial Intelligence at UTN-FRC. The challenge was to study automatic classification of banking tickets from their text using a corpus of 1,000 records.",
+      approach:
+        "The assignment covers preprocessing and lemmatisation, TF-IDF representations and contextual SBERT embeddings, and classification with Naive Bayes and logistic regression. Orange Data Mining, Voyant Tools and AntConc were used for analysis and experimentation.",
+      learnings:
+        "Corpus quality and evaluation design matter as much as the classifier. Auditing duplicates and analysing errors helps interpret metrics and establish what an academic experiment can actually support.",
+      caseStudy: {
+        objectives:
+          "Explore text representation and classification, class balancing and stratified cross-validation. Evaluate behaviour through confusion matrices, Precision, Recall and F1 Score, alongside auditing and error analysis.",
+        details: [
+          {
+            title: "Representation and experimentation",
+            text: "TF-IDF and SBERT provide different text representations for studying classification. The assignment used Naive Bayes and logistic regression, alongside class balancing and stratified cross-validation. Corpus inspection and error analysis complement the experimental comparison.",
+          },
+          {
+            title: "Methodological limitations",
+            text: "The corpus contains duplicate records, and the evaluation has a potential risk of data leakage. If equivalent texts appear in different folds, metrics may be optimistic. Results are interpreted within the experiment; accuracy percentages are not evidence of generalisable performance.",
+          },
+          {
+            title: "Potential applications",
+            text: "The approach could inform future exploration of incident classification, maintenance tickets and technical documentation. A future evaluation should review duplicates and how they are distributed across folds, prevent training from accessing evaluation information and assess behaviour on independent data.",
+          },
+        ],
+        validation:
+          "Stratified cross-validation, confusion matrices and Precision, Recall and F1 Score were used alongside auditing and error analysis. Duplicates and the potential risk of data leakage limit the conclusions. No percentages are published as a performance promise beyond the corpus studied.",
+        status:
+          "A 2026 group coursework project within the Bachelor’s degree in Artificial Intelligence at UTN-FRC. Presented as academic experience in NLP and machine learning; the corpus and the group’s private documents are not distributed from this website.",
+      },
+    },
   },
   experience: {
     bagnus: {
@@ -491,5 +564,38 @@ export const en: Dictionary = {
     notFoundTitle: "Page not found · Marcio Bagnus",
     notFoundDescription:
       "Return to Marcio Bagnus’s portfolio to explore his projects and experience.",
+  },
+  pipelines: {
+    vision: {
+      title: "Processing pipeline",
+      caption:
+        "A conceptual diagram of the stages studied. Filters and parameters were compared experimentally; this diagram is not a results screenshot or validation on unseen images.",
+      steps: [
+        {
+          title: "Diagnosis",
+          text: "Photometry, histograms and grayscale conversion.",
+        },
+        {
+          title: "Conditioning",
+          text: "Median and Gaussian filters; CLAHE contrast enhancement.",
+        },
+        {
+          title: "Segmentation",
+          text: "Otsu thresholding and parameter evaluation.",
+        },
+        {
+          title: "Separation",
+          text: "Morphology, Fill Holes, Opening and Watershed.",
+        },
+        {
+          title: "Measurement",
+          text: "Area, perimeter, centroid and circularity in the pixel domain.",
+        },
+        {
+          title: "Evaluation",
+          text: "Experimental comparison and reproducibility on one static image.",
+        },
+      ],
+    },
   },
 };

@@ -1,10 +1,13 @@
-export type Category = "Industria" | "Backend" | "IoT" | "Exploración";
+export type Category =
+  "Industria" | "Backend" | "IoT" | "Exploración" | "IA académica";
 export type ProjectSlug =
   | "bagnus-platform"
   | "loomarq"
   | "quasar"
   | "esp32-iot-web-server"
-  | "cinematica-robotica";
+  | "cinematica-robotica"
+  | "computer-vision-metrology"
+  | "nlp-ticket-classification";
 export type Project = {
   slug: ProjectSlug;
   category: Category;
@@ -12,7 +15,9 @@ export type Project = {
   year?: number;
   github?: string;
   website?: string;
-  visual: "platform" | "loomarq" | "quasar" | "esp32" | "robot";
+  visual:
+    "platform" | "loomarq" | "quasar" | "esp32" | "robot" | "vision" | "nlp";
+  pipeline?: "vision";
 };
 // Shared facts only. Editorial copy lives in content/i18n.
 export const projects: Project[] = [
@@ -53,5 +58,20 @@ export const projects: Project[] = [
     github: "https://github.com/marciobagnus/loomarq-web",
     website: "https://getloomarq.com",
     visual: "loomarq",
+  },
+  {
+    slug: "computer-vision-metrology",
+    category: "IA académica",
+    tags: ["Fiji / ImageJ", "Visión artificial", "Metrología en píxeles"],
+    year: 2026,
+    visual: "vision",
+    pipeline: "vision",
+  },
+  {
+    slug: "nlp-ticket-classification",
+    category: "IA académica",
+    tags: ["Orange Data Mining", "Voyant Tools", "AntConc", "NLP"],
+    year: 2026,
+    visual: "nlp",
   },
 ];

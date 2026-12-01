@@ -130,6 +130,91 @@ export function ProjectArt({
           <span className="art-foot">{art.esp32}</span>
         </>
       )}
+      {kind === "vision" && (
+        <>
+          <svg
+            viewBox="0 0 480 300"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          >
+            <path d="M108 78h-20v24m284 0V78h-20M88 202v24h20m244 0h20v-24" />
+            <path
+              d="M140 100h200v104H140z"
+              strokeDasharray="5 6"
+              opacity=".5"
+            />
+            <ellipse
+              cx="240"
+              cy="152"
+              rx="76"
+              ry="50"
+              transform="rotate(-16 240 152)"
+              fill="currentColor"
+              fillOpacity=".06"
+            />
+            <path
+              d="M224 152h32m-16-16v32M140 246h200m-200-7v14m200-14v14"
+              stroke="#a84227"
+            />
+            <circle cx="240" cy="152" r="4" fill="#a84227" stroke="none" />
+            <text
+              x="30"
+              y="36"
+              fill="currentColor"
+              stroke="none"
+              fontFamily="monospace"
+              fontSize="14"
+            >
+              FIJI / IMAGEJ · px
+            </text>
+          </svg>
+          <span className="art-foot">{art.vision}</span>
+        </>
+      )}
+      {kind === "nlp" && (
+        <>
+          <svg
+            viewBox="0 0 480 300"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          >
+            <rect x="58" y="96" width="80" height="108" rx="5" />
+            <path
+              d="M74 119h48m-48 17h36m-36 17h48m-48 17h28M156 150h34m105 0h30"
+              opacity=".7"
+            />
+            <path d="M209 110v80h65M215 180l16-43 22 22 16-34" opacity=".4" />
+            <circle cx="231" cy="137" r="5" fill="#dc9871" stroke="none" />
+            <circle cx="253" cy="159" r="5" fill="#dc9871" stroke="none" />
+            <circle cx="269" cy="125" r="5" fill="#dc9871" stroke="none" />
+            <path d="m339 124 28-17 50 24v45l-28 17-50-24Z" />
+            <circle cx="355" cy="139" r="4" />
+            <g
+              fill="currentColor"
+              stroke="none"
+              fontFamily="monospace"
+              fontSize="13"
+              textAnchor="middle"
+            >
+              <text x="98" y="235">
+                {art.text}
+              </text>
+              <text x="242" y="235">
+                {art.vectors}
+              </text>
+              <text x="378" y="235">
+                {art.classification}
+              </text>
+              <text x="30" y="36" textAnchor="start">
+                NLP / TF-IDF · SBERT
+              </text>
+            </g>
+          </svg>
+          <span className="art-foot">{art.nlp}</span>
+        </>
+      )}
       {kind === "robot" && (
         <>
           <svg viewBox="0 0 480 300">

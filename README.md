@@ -26,9 +26,9 @@ npm start
 ## Qué incluye
 
 - Home responsive: presentación, sobre mí, competencias y dirección profesional, proyectos, experiencia, formación, Lado B y contacto.
-- Filtros de proyectos y cinco casos con URL propia, generados estáticamente.
+- Filtros de proyectos y siete casos con URL propia, generados estáticamente. La categoría «IA académica» distingue los trabajos de formación de la experiencia profesional.
 - GitHub y LinkedIn reales; contacto por email y botón para copiarlo.
-- Proyectos en orden editorial: Bagnus Platform, ESP32 · Monitoreo y control, Simulación de un brazo robótico, Quasar y LOOMARQ. Sus cinco slugs públicos se conservan.
+- Proyectos en orden editorial: Bagnus Platform, ESP32 · Monitoreo y control, Simulación de un brazo robótico, Quasar, LOOMARQ, Computer Vision & Optical Metrology e Intelligent Ticket Classification. Los cinco slugs existentes se conservan.
 - Quasar: challenge técnico en Go para la postulación a Mercado Libre, con reconstrucción de mensajes y ubicación por trilateración.
 - Arte vectorial/CSS propio. Las ilustraciones de proyectos son conceptuales; no se presentan como capturas reales.
 - Tipografía local por Fontsource; no hay llamadas a Google Fonts desde los visitantes.
@@ -89,7 +89,7 @@ Archivos afectados:
 - SEO: `src/app/layout.tsx`, `opengraph-image.tsx`, `privacidad/page.tsx`, `proyectos/[slug]/page.tsx` y `src/lib/site.ts`. El único módulo nuevo de aplicación es `src/lib/metadata.ts`.
 - Validación y mantenimiento: `tests/language.test.ts`, `scripts/verify-build.mjs`, `package.json`, `package-lock.json` y este README.
 
-Validación de esta revisión:
+Validación de la refactorización de posicionamiento (anterior a la ampliación académica):
 
 - `npm test`: 10 pruebas aprobadas, incluidas las guardas de traducción, identificadores de proyectos y metadatos por idioma/ruta.
 - `npm run typecheck`, `npm run build` y `npm run verify:build`: correctos. Las cinco rutas de casos se generan estáticamente y sus enlaces internos se conservan.
@@ -99,6 +99,36 @@ Validación de esta revisión:
 - `npm audit --omit=dev`: 0 vulnerabilidades. `git diff --check`: sin errores de espacios.
 
 La prueba de navegador detectó una actualización tardía del título por Next.js después de hidratar. La preferencia de idioma ahora reconcilia los valores del head cuando cambian y desconecta su observador al cambiar de ruta o desmontarse. No modifica canonical, robots ni scripts. Las capturas y el informe de la sesión están en `.next/portfolio-qa/` (temporales; un nuevo build puede eliminarlos). El navegador y servidor de prueba se cierran al finalizar; no se realizaron commits, pushes ni despliegues.
+
+## Ampliación: proyectos académicos de IA
+
+La categoría «IA académica» / «Academic AI» reúne dos trabajos prácticos integradores **grupales** de 2026, de la Licenciatura en Inteligencia Artificial de UTN-FRC. No se modifican las experiencias laborales ni el estado «en curso» de la carrera. Las herramientas nuevas se incorporan exclusivamente al área de formación académica de las competencias.
+
+- `/proyectos/computer-vision-metrology`: Fiji / ImageJ, procesamiento y segmentación de imágenes y medición geométrica. Los 12 objetos, la circularidad media de 0,905 y la imagen de 1200 × 1600 px se presentan como resultados documentados de una sola imagen estática. Se distinguen píxeles, px² y circularidad adimensional, sin atribuir calibración física ni una implementación en Python u OpenCV. La inspección industrial se presenta como aplicación potencial.
+- `/proyectos/nlp-ticket-classification`: corpus de 1.000 registros, lematización, TF-IDF, SBERT, Naive Bayes, regresión logística, balanceo y evaluación con Orange Data Mining, Voyant Tools y AntConc. Se explicitan duplicados y posible fuga de información. No se publican porcentajes de acierto como desempeño generalizable.
+
+La fuente de estos contenidos es el resumen aportado por el titular para esta tarea. No hay notebooks, datasets ni capturas originales de estos trabajos en el repositorio del portfolio; no se reejecutaron ni verificaron independientemente los experimentos. No se publican nombres de compañeros, legajos, documentos de la cátedra ni material privado.
+
+Se reutilizan Projects, ProjectContent, ProjectArt, la generación estática de rutas, el sitemap y los metadatos por idioma. El componente nuevo `ProjectPipeline` muestra un diagrama HTML/CSS del procesamiento de visión a partir de datos traducidos. Sus etapas tienen orden semántico, texto seleccionable y diseño responsive. El diagrama y las nuevas ilustraciones SVG se identifican como conceptuales; no simulan capturas ni resultados de laboratorio. No se agregan dependencias ni recursos multimedia externos.
+
+Disponibilidad de repositorios comprobada el **1 de diciembre de 2026**: tanto el conector como la API pública de GitHub devolvieron 404 para `computer-vision-metrology`, `nlp-ticket-classification`, `deep-learning-image-classification` e `industrial-traceability-ai`. Por eso no se generan enlaces GitHub para esos nombres. La ausencia de un enlace público no se presenta como prueba de que el código sea privado. Para agregar un enlace en el futuro, verificar que el repositorio sea público, accesible y corresponda al trabajo antes de completar `github` en los datos comunes.
+
+Preparación futura, sin entradas ni rutas públicas:
+
+1. **Deep Learning & Image Classification:** recuperar los notebooks originales y revisar autoría y permisos; verificar datasets, preprocesamiento, particiones, modelos entrenados, métricas y límites del experimento. Python, Keras, PyTorch, CNN, MobileNetV2 o ResNet18 son posibilidades por verificar, no competencias ni resultados publicados. Incorporar el caso solo después de esa revisión, reutilizando el formato `caseStudy`.
+2. **Industrial Traceability & AI Quality Inspection System:** conservarlo como proyecto planificado; incorporarlo únicamente cuando exista una implementación documentada. No se crea un caso vacío ni un repositorio ficticio.
+
+Archivos de esta ampliación: `src/content/projects.ts`, `src/content/i18n/es.ts`, `src/content/i18n/en.ts`, `src/components/projects.tsx`, `src/components/project-content.tsx`, `src/components/project-art.tsx`, el nuevo `src/components/project-pipeline.tsx`, `src/app/globals.css`, `scripts/verify-build.mjs`, `tests/language.test.ts` y este README. El cambio local preexistente en `next-env.d.ts` se conserva.
+
+Validación de la ampliación académica:
+
+- `npm test`: **11 aprobadas**. Incluye coherencia ES/EN, conservación de identificadores y tecnologías, metadatos por ruta, las dos entradas académicas y exclusión de los proyectos futuros.
+- `npm run typecheck`, `npm run build` y `npm run verify:build`: correctos. Se generan siete casos estáticos y se comprueban autoría grupal, año, unidades, resultados acotados, limitaciones de NLP, diagrama y ausencia de enlaces a repositorios no disponibles.
+- **44 comprobaciones en Chrome** sobre el build: filtro académico mediante teclado, dos tarjetas al filtrar, autoría y filtro conservados al cambiar idioma, siete casos en ES/EN, diagrama de seis etapas reconocido como lista en el árbol de accesibilidad, canonical y tarjetas sociales, navegación entre casos, privacidad y 404. Portada y nuevas páginas sin desbordes horizontales a 320, 390, 768, 1024, 1280 y 1440 px. Sin errores de JavaScript o de consola registrados.
+- **12 comprobaciones HTTP** del recorrido existente y nuevo: home, privacidad, siete casos, robots y sitemap responden 200; la ruta inexistente responde 404. Además, las dos rutas futuras responden 404 y el sitemap incluye los siete casos y excluye los futuros.
+- Prettier sobre todos los archivos modificados y nuevos, y `git diff --check`: correctos. El repositorio sigue sin script de ESLint; no se agrega una herramienta para esta ampliación.
+
+Para comprobar canonical y sitemap se compiló localmente con `NEXT_PUBLIC_SITE_URL=https://marcio-bagnus.vercel.app` solo en el entorno del comando. No se modifican archivos `.env` ni configuraciones de publicación. Las capturas y el informe de navegador están en `.next/academic-ai-qa/` y pueden eliminarse con un nuevo build. La implementación queda en la rama local `feat/academic-ai-projects`, sin commits, pushes ni despliegues de esta ampliación.
 
 ## Idiomas
 

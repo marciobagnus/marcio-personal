@@ -923,6 +923,73 @@ blockquote {
   height: 100%;
   padding-bottom: 8px;
 }
+.art-vision {
+  background: var(--green);
+  color: #5c6954;
+}
+.art-nlp {
+  background: #233a39;
+  color: #c0d2bd;
+}
+.art-vision > svg,
+.art-nlp > svg {
+  width: 100%;
+  height: 100%;
+  padding-bottom: 24px;
+}
+.project-art.art-vision .art-foot,
+.project-art.art-nlp .art-foot {
+  font-size: 0.875rem;
+}
+.project-card-academic .project-meta,
+.project-card-academic .project-meta > span:last-child {
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+.processing-pipeline {
+  margin: 28px 0 0;
+  padding: 28px 0;
+  border-block: 1px solid var(--line);
+}
+.processing-pipeline figcaption > strong {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.case-content .processing-pipeline figcaption > p {
+  font-size: 1rem;
+  margin-top: 10px;
+}
+.processing-pipeline ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding: 0;
+  margin: 28px 0 0;
+  list-style: none;
+}
+.processing-pipeline li {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.pipeline-step {
+  display: block;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-family: monospace;
+  margin-bottom: 12px;
+}
+.processing-pipeline h3 {
+  font-size: 1.125rem;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.case-content .processing-pipeline li > p {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-top: 10px;
+}
 .journey-section {
   display: flex;
   gap: 8%;
@@ -2418,6 +2485,10 @@ blockquote {
   .case-content p {
     font-size: 1.125rem;
     line-height: 1.85;
+  }
+  .processing-pipeline ol {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
   .case-actions {
     gap: 24px;

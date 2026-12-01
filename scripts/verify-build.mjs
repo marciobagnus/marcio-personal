@@ -40,6 +40,8 @@ const projectSlugs = [
   "cinematica-robotica",
   "quasar",
   "loomarq",
+  "computer-vision-metrology",
+  "nlp-ticket-classification",
 ];
 const cardLinks = [
   ...home.matchAll(/<a\b[^>]*class="project-image-link"[^>]*>/g),
@@ -50,13 +52,7 @@ const homeIds = new Set(
 );
 for (const match of home.matchAll(/href="(?:\/)?#([^"]+)"/g))
   assert.ok(homeIds.has(match[1]), `Broken home anchor: ${match[1]}`);
-for (const slug of [
-  "bagnus-platform",
-  "loomarq",
-  "quasar",
-  "esp32-iot-web-server",
-  "cinematica-robotica",
-]) {
+for (const slug of projectSlugs) {
   const page = read(`proyectos/${slug}`);
   assert.match(page, /<html[^>]*lang="es-AR"/);
   assert.equal((page.match(/<h1[ >]/g) ?? []).length, 1);
@@ -74,11 +70,41 @@ for (const slug of [
     assert.ok(!page.includes("El código de este proyecto es privado"));
   }
 }
+const vision = read("proyectos/computer-vision-metrology");
+const nlp = read("proyectos/nlp-ticket-classification");
+assert.ok(home.includes("IA académica"));
+assert.ok(home.includes("Fiji / ImageJ"));
+assert.ok(vision.includes("1200 × 1600"));
+assert.ok(vision.includes("12 objetos"));
+assert.ok(vision.includes("0,905"));
+assert.ok(vision.includes("píxeles"));
+assert.ok(vision.includes('<figure class="processing-pipeline">'));
+assert.ok(vision.includes("Watershed"));
+assert.ok(nlp.includes("1.000 registros"));
+assert.ok(nlp.includes("registros duplicados"));
+assert.ok(nlp.includes("fuga de información"));
+for (const [slug, page] of [
+  ["computer-vision-metrology", vision],
+  ["nlp-ticket-classification", nlp],
+]) {
+  assert.ok(page.includes("Trabajo práctico integrador grupal de 2026"));
+  assert.ok(page.includes("Licenciatura en Inteligencia Artificial"));
+  assert.ok(page.includes("Repositorio público no disponible"));
+  assert.ok(!page.includes(`href="https://github.com/marciobagnus/${slug}"`));
+  assert.ok(!home.includes(`href="https://github.com/marciobagnus/${slug}"`));
+}
+for (const slug of [
+  "deep-learning-image-classification",
+  "industrial-traceability-ai",
+]) {
+  assert.ok(!home.includes(`href="/proyectos/${slug}"`));
+  assert.ok(!home.includes(`href="https://github.com/marciobagnus/${slug}"`));
+}
 assert.ok(read("privacidad").includes("Preferencias de métricas"));
 assert.match(read("privacidad"), /<html[^>]*lang="es-AR"/);
 assert.ok(read("_not-found").includes("todavía no existe."));
 assert.ok(!home.includes('src="https://www.googletagmanager.com'));
 assert.ok(!home.includes("fonts.googleapis.com"));
 console.log(
-  "HTML smoke checks passed: Spanish SSR, strategic content, project order, anchors, metadata/social cards, five case studies, privacy/404, public repositories, local fonts and default analytics state.",
+  "HTML smoke checks passed: Spanish SSR, academic scope and caveats, seven case studies, vision pipeline, project order, anchors, metadata/social cards, privacy/404, verified repository links, local fonts and default analytics state.",
 );
