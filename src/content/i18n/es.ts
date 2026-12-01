@@ -11,22 +11,24 @@ export const es = {
     close: "Cerrar −",
     about: "Sobre mí",
     projects: "Proyectos",
-    journey: "El recorrido",
+    journey: "Experiencia",
     personal: "Lado B",
-    contact: "Conversemos",
+    contact: "Contacto",
     skip: "Saltar al contenido",
+    expertise: "Competencias",
+    education: "Formación",
   },
   home: {
     hero: {
-      eyebrow: "INGENIERO EN SISTEMAS · CÓRDOBA, AR",
-      title: ["La tecnología", "transforma."],
-      emphasis: ["Las personas", "le dan sentido."],
+      eyebrow: "INGENIERO EN SISTEMAS · SOFTWARE ENGINEER",
+      title: ["Software que conecta"],
+      emphasis: ["el mundo digital", "con el mundo real."],
       professionalSummary:
-        "Backend Software Engineer · Java, Go, .NET · +8 años de experiencia",
+        "Software Engineering · Industrial Software · Applied AI",
       intro:
-        "Soy Marcio. Conecto ingeniería, personas e industria para construir soluciones que importan.",
-      projects: "Explorá mis proyectos",
-      about: "Un poco sobre mí",
+        "Más de 8 años en ingeniería de software, integración de sistemas y aplicaciones empresariales. Una base backend sólida, con la mirada puesta en la industria, la automatización y la inteligencia artificial aplicada.",
+      projects: "Explorar proyectos",
+      about: "Conocer mi experiencia",
       visualHeading: "MI FORMA DE VER EL MUNDO",
       technology: "TECNOLOGÍA",
       people: "PERSONAS",
@@ -39,63 +41,129 @@ export const es = {
       explore: "SEGUÍ EXPLORANDO",
       coordinates: "31°25′ S · 64°11′ O",
       experience: "MI CAMINO PASÓ POR",
+      technologies: [
+        "C# / .NET",
+        "Java / Spring Boot",
+        "Software Architecture",
+      ],
+      mobility:
+        "Ciudadanía italiana · Disponibilidad para reubicación en Europa",
+      contact: "Contacto",
     },
     about: {
       eyebrow: "01 / SOBRE MÍ",
       note: ["La ingeniería es mi base.", "La curiosidad, mi brújula."],
-      title: "Entender el sistema.",
-      emphasis: "También el humano.",
+      title: "Ingeniería de software",
+      emphasis: "con mirada industrial.",
       paragraphs: [
-        "Mi recorrido une software, industria y problemas del mundo real. Pasé por el sector público, el comercio electrónico y el software CAD/CAM en Italia. En cada contexto aprendí a mirar más allá de la pantalla.",
-        "Hoy me interesa especialmente el encuentro entre tecnología, negocio y personas. Quiero aportar desde la ingeniería, escuchar mejor y acompañar cambios que tengan sentido para quienes los viven.",
+        "Soy Ingeniero en Sistemas de Información graduado por la UTN-FRC. Mi recorrido va de las aplicaciones internas en Iveco a la gestión pública en CIDS, los sistemas de alta concurrencia de Mercado Libre y el software CAD/CAM de Libellula, en Italia. Esa diversidad me enseñó a entender los procesos antes de diseñar una solución.",
+        "Hoy oriento esa experiencia hacia el software industrial, la digitalización y la Industria 4.0. Sigo construyendo sobre C#/.NET, Java/Spring Boot y la integración de sistemas, mientras curso la Licenciatura en Inteligencia Artificial en la UTN-FRC, con interés en aprendizaje automático y visión artificial para entornos productivos.",
       ],
-      quote:
-        "“Quiero ser un ingeniero capaz de comprender a las personas y liderar transformaciones a través de la tecnología.”",
+      quote: "La tecnología transforma. Las personas le dan sentido.",
       facts: [
         {
-          title: "Ingeniería en Sistemas",
-          text: "UTN · Facultad Regional Córdoba",
+          title: "Más de 8 años",
+          text: "Ingeniería de software y sistemas",
         },
         {
-          title: "Inteligencia Artificial",
-          text: "Licenciatura en curso · UTN FRC",
+          title: "Industria y plataformas",
+          text: "Automotriz, CAD/CAM y backend",
         },
         {
           title: "Argentina ↔ Italia",
           text: "Dos culturas, una mirada abierta",
         },
       ],
+      philosophy:
+        "Creo en una ingeniería que comprende los procesos, escucha a las personas y transforma necesidades reales en soluciones tecnológicas.",
     },
     projects: {
-      eyebrow: "02 / IDEAS QUE TOMAN FORMA",
+      eyebrow: "03 / INGENIERÍA EN PRÁCTICA",
       title: "Del problema",
       emphasis: "a algo concreto.",
       note: [
-        "Proyectos propios y exploraciones.",
-        "El punto en común: aprender haciendo.",
+        "Industria, hardware y backend.",
+        "Problemas reales, decisiones concretas.",
       ],
       more: "Más experimentos, código y aprendizaje.",
       github: "Mi perfil en GitHub",
     },
     journey: {
-      eyebrow: "03 / EL RECORRIDO",
+      eyebrow: "04 / EXPERIENCIA",
       title: ["No fue una", "línea recta."],
       emphasis: "Y eso suma.",
-      note: ["Cada industria me enseñó", "una forma distinta de mirar."],
+      note: [
+        "De la industria al software.",
+        "Del software, a nuevos procesos.",
+      ],
     },
     personal: {
-      eyebrow: "04 / FUERA DEL IDE",
+      eyebrow: "06 / FUERA DEL IDE",
       title: "También soy",
       emphasis: "todo esto.",
       note: ["Porque un perfil profesional", "no cuenta la historia completa."],
     },
     contact: {
-      eyebrow: "05 / EL PRÓXIMO PUNTO DE ENCUENTRO",
-      location: "CÓRDOBA, ARGENTINA · CONECTADO AL MUNDO",
-      title: ["Las buenas ideas", "empiezan con una"],
-      emphasis: "conversación.",
+      eyebrow: "07 / ABIERTO A OPORTUNIDADES",
+      location: "CÓRDOBA, ARGENTINA",
+      title: ["Construyamos algo"],
+      emphasis: "que importe.",
       intro:
-        "¿Compartimos una inquietud, un proyecto o una forma de ver las cosas? Me va a gustar conocerte.",
+        "Me interesan los proyectos que conectan ingeniería de software, industria e inteligencia artificial para resolver problemas reales.",
+      citizenship: "Ciudadanía italiana",
+      mobility: "Disponible para reubicación en España e Italia.",
+    },
+    expertise: {
+      eyebrow: "02 / COMPETENCIAS Y DIRECCIÓN",
+      title: "Lo que construyo.",
+      emphasis: "Lo que estoy aprendiendo.",
+      intro:
+        "La experiencia es el punto de partida. La especialización, el siguiente paso.",
+      areas: [
+        {
+          title: "Software Engineering",
+          status: "Experiencia profesional consolidada",
+          text: "Backend y aplicaciones empresariales con C#/.NET, Java/Spring Boot y SQL Server. APIs REST, microservicios, sistemas distribuidos, arquitectura, integración de sistemas, CI/CD y observabilidad.",
+          evidence: "Mercado Libre · Municipalidad de Córdoba / CIDS",
+        },
+        {
+          title: "Industrial Software",
+          status: "Experiencia y orientación profesional",
+          text: "Software CAD/CAM y algoritmos de nesting para la industria metalmecánica. Aplicaciones en entornos industriales, digitalización de procesos y trazabilidad de reparaciones de maquinaria.",
+          evidence: "Libellula Software · Iveco · PPS en Máquinas Bagnus",
+        },
+        {
+          title: "Artificial Intelligence",
+          status: "Formación universitaria en curso",
+          text: "Licenciatura en Inteligencia Artificial en la UTN-FRC. Interés en aprendizaje automático, visión artificial y su aplicación a problemas de producción.",
+          evidence: "Formación académica en desarrollo",
+        },
+        {
+          title: "Industry 4.0",
+          status: "Área de desarrollo profesional",
+          text: "Interés en automatización, robótica, IoT y digitalización industrial. Quiero profundizar en la integración del software con los procesos productivos.",
+          evidence: "Dirección de especialización · exploración académica",
+        },
+      ],
+    },
+    education: {
+      eyebrow: "05 / FORMACIÓN",
+      title: "Una base sólida.",
+      emphasis: "La curiosidad sigue.",
+      institution:
+        "Universidad Tecnológica Nacional · Facultad Regional Córdoba",
+      degrees: [
+        {
+          title: "Ingeniería en Sistemas de Información",
+          status: "Graduado",
+          text: "La base de mi práctica en arquitectura, desarrollo e integración de sistemas.",
+        },
+        {
+          title: "Licenciatura en Inteligencia Artificial",
+          status: "En curso",
+          text: "Formación que amplía mi mirada hacia el aprendizaje automático, la visión artificial y sus aplicaciones industriales.",
+        },
+      ],
     },
   },
   projectList: {
@@ -127,9 +195,12 @@ export const es = {
     repo: "Explorar el repositorio",
     private:
       "El código de este proyecto es privado. Podemos conversar sobre su enfoque.",
-    website: "Visitar el sitio",
+    website: "Abrir sitio / demo",
     contact: "Conversemos",
     next: "SEGUIR EXPLORANDO",
+    objectives: "Objetivos y requerimientos",
+    validation: "Testing y validación",
+    status: "Estado actual",
   },
   art: {
     api: "GO / API REST",
@@ -219,28 +290,55 @@ export const es = {
     "bagnus-platform": {
       title: "Bagnus Platform",
       eyebrow: "DEL TALLER AL SOFTWARE",
-      year: "Proyecto propio",
+      year: "Práctica Profesional Supervisada",
       summary:
-        "La operación de un taller, conectada: clientes, máquinas, reparaciones y presupuestos en un mismo lugar.",
+        "Gestión y trazabilidad del ciclo de reparación de maquinaria: clientes, máquinas, órdenes y presupuestos. Software para digitalizar el trabajo del taller.",
       challenge:
         "Representar lo que pasa en un taller sin perder la historia de cada máquina, sus ingresos y las decisiones de cada reparación.",
       approach:
-        "Un monolito modular con arquitectura limpia. Cada ingreso físico genera una orden de reparación; los cambios de estado quedan registrados. La gestión contempla clientes, máquinas y presupuestos, con permisos por rol.",
+        "Un monolito modular con separación de dominio, casos de uso e infraestructura. Las reglas del taller se modelan sin depender de Next.js ni de Prisma, para poder probarlas de forma aislada.",
       learnings:
         "Un buen modelo de dominio empieza escuchando a quienes trabajan con él todos los días. La trazabilidad y las reglas claras importan tanto como la tecnología.",
+      caseStudy: {
+        objectives:
+          "Unificar clientes y máquinas, seguir cada ingreso mediante una orden de reparación y conservar quién cambió su estado. Gestionar presupuestos y pagos, con permisos diferenciados para el equipo y consulta de estado para el cliente.",
+        details: [
+          {
+            title: "Arquitectura y decisiones técnicas",
+            text: "Next.js, React y TypeScript, con PostgreSQL y Prisma para persistencia. El alcance del piloto se resuelve con un monolito modular: mantiene límites claros entre módulos sin sumar la operación de microservicios. Clientes, máquinas, reparaciones, presupuestos, pagos y usuarios tienen responsabilidades diferenciadas.",
+          },
+          {
+            title: "Implementación y trazabilidad",
+            text: "Cada ingreso físico crea una nueva orden y reutiliza el registro de la máquina. Se impiden dos reparaciones abiertas simultáneas para una misma máquina. Los cambios de estado registran al usuario responsable; los presupuestos conservan la decisión del cliente. La entrega con deuda y los pagos posteriores forman parte del flujo. Los importes usan Decimal y las fechas, UTC.",
+          },
+        ],
+        validation:
+          "El repositorio incluye pruebas automatizadas de dominio e integración para las reglas de reparación, presupuestos, pagos y permisos. GitHub Actions ejecuta la suite. La documentación registra la validación local y la revisión manual de los recorridos; no se atribuyen métricas de impacto comercial al piloto.",
+        status:
+          "Piloto desarrollado para Máquinas Bagnus como PPS de la UTN. La demo está enlazada abajo; su acceso puede requerir autenticación.",
+      },
     },
     loomarq: {
       title: "LOOMARQ",
       eyebrow: "TECNOLOGÍA CERCA DE LA INDUSTRIA",
-      year: "Iniciativa propia",
+      year: "Iniciativa emprendedora",
       summary:
-        "Una iniciativa para acercar la ingeniería digital a la producción industrial y la maquinaria automatizada.",
+        "Una iniciativa emprendedora para explorar oportunidades de digitalización en la industria manufacturera, partiendo de los procesos y las personas.",
       challenge:
         "Hacer comprensible una propuesta tecnológica para personas que necesitan resolver problemas concretos de producción y maquinaria.",
       approach:
         "Un sitio público que presenta la iniciativa y abre un canal de consulta. El primer foco combina producción industrial, maquinaria y comprensión del contexto de cada caso.",
       learnings:
         "La conversación con la industria empieza por el problema, el proceso y las personas. La solución técnica viene después.",
+      caseStudy: {
+        objectives:
+          "Explorar necesidades de la industria manufacturera y comunicar una propuesta de ingeniería digital cercana al contexto productivo.",
+        details: [],
+        validation:
+          "El alcance documentado en este portfolio es la iniciativa y su sitio de presentación. No se atribuyen clientes, resultados comerciales ni una plataforma de software industrial terminada.",
+        status:
+          "Iniciativa en exploración. La implementación de soluciones y su validación se documentarán cuando exista evidencia disponible.",
+      },
     },
     quasar: {
       title: "Operación Fuego de Quasar",
@@ -254,54 +352,103 @@ export const es = {
         "Una API en Go con separación entre modelos, vistas, servicios y almacenamiento en memoria. La ubicación se calcula mediante trilateración y el mensaje se reconstruye combinando sus fragmentos. Los endpoints permiten procesar los tres satélites juntos o recibir la información de cada uno por separado.",
       learnings:
         "Aprender Go mientras resolvía un problema concreto me llevó a conectar un modelo matemático con una API. También aprendí a equilibrar la investigación, la claridad de la solución y el tiempo de entrega.",
+      caseStudy: {
+        objectives:
+          "Exponer una API REST que resuelva la posición y el mensaje del emisor con las señales de tres satélites. Admitir tanto una petición conjunta como el envío separado de cada señal.",
+        details: [
+          {
+            title: "Arquitectura y algoritmos",
+            text: "Go con separación entre modelos, estructuras de request y response, servicios y almacenamiento en memoria. La lógica combina trilateración para la posición y reconstrucción de fragmentos para el mensaje. Los endpoints topsecret y topsecret_split ofrecen dos formas de ingresar los datos.",
+          },
+        ],
+        validation:
+          "El README incluye peticiones de ejemplo para probar la API. Enumera los tests unitarios y el manejo de errores entre las mejoras pendientes, y documenta fallas en el despliegue histórico de Heroku. No se presenta ese despliegue como una demo operativa actual.",
+        status:
+          "Challenge técnico para mi postulación a Mercado Libre. Se conserva como muestra de backend, algoritmos y resolución de problemas en Go.",
+      },
     },
     "esp32-iot-web-server": {
-      title: "ESP32 · Servidor web IoT",
+      title: "ESP32 · Monitoreo y control",
       eyebrow: "MONITOREO Y CONTROL · ESP32",
       year: "Proyecto académico",
       summary:
-        "Un panel web en un ESP32 para consultar sensores, controlar LEDs y un relé, y enviar mensajes a una pantalla OLED desde el navegador.",
+        "Sensores y actuadores conectados a un navegador: un proyecto académico de sistemas embebidos e IoT con servidor web en ESP32.",
       challenge:
         "Integrar el monitoreo de sensores y el control de actuadores en una interfaz web como parte de un trabajo práctico académico de {year}.",
       approach:
-        "Un servidor HTTP asíncrono con HTML, CSS y JavaScript embebidos en el firmware. La interfaz usa fetch para consultar el potenciómetro y el sensor DHT22, alternar el LED azul y el relé, ajustar otro LED mediante PWM y enviar texto al OLED SH1106. El repositorio recupera el código del trabajo práctico y documenta su preparación en Arduino IDE; la compilación y el funcionamiento actual en hardware están pendientes de validación.",
+        "Un servidor HTTP asíncrono en el ESP32, con HTML, CSS y JavaScript embebidos en el firmware. El navegador usa fetch para consultar sensores y enviar órdenes a las salidas físicas.",
       learnings:
         "Conectar una interfaz web con sensores y actuadores exige coordinar las solicitudes HTTP, las lecturas y las salidas físicas. Recuperar el proyecto también permitió documentar su procedencia y distinguir las funciones del código de lo que todavía requiere validación en placa.",
+      caseStudy: {
+        objectives:
+          "Consultar un potenciómetro y la temperatura y humedad de un DHT22. Controlar LEDs, un relé y el envío de texto a una pantalla OLED SH1106 desde una interfaz web.",
+        details: [
+          {
+            title: "Implementación",
+            text: "El sketch en C++ integra las lecturas y los endpoints HTTP. Incluye conmutación de salidas, ajuste de intensidad por PWM y un endpoint POST para el mensaje del display. El repositorio conserva instrucciones de preparación con Arduino IDE y la procedencia del trabajo académico de 2024.",
+          },
+        ],
+        validation:
+          "El código fue recuperado y documentado. La compilación y el funcionamiento actual en placa siguen pendientes. El relé y el LED PWM comparten GPIO 23 en la versión recuperada: hay que revisar el circuito y resolver esa asignación antes de tratarlos como salidas independientes.",
+        status:
+          "Proyecto académico recuperado para consulta y aprendizaje. Las funciones descritas están en el código; no se presenta como una solución industrial validada.",
+      },
     },
     "cinematica-robotica": {
-      title: "Del cálculo al movimiento.",
-      eyebrow: "EXPLORACIÓN · ROBÓTICA",
+      title: "Simulación de un brazo robótico",
+      eyebrow: "PROYECTO ACADÉMICO · ROBÓTICA",
       year: "Proyecto académico",
       summary:
-        "Simulación de cinemática directa e inversa de un robot de tres grados de libertad. Matemática que se puede ver.",
+        "Cinemática directa e inversa y generación de trayectorias para un robot de tres grados de libertad. Modelos matemáticos para explorar el movimiento.",
       challenge:
         "Relacionar los ángulos de las articulaciones de un robot con la posición de su efector final y visualizar sus trayectorias.",
       approach:
         "Simulación en Octave con matrices de Denavit-Hartenberg, cinemática directa e inversa y generación de trayectorias. Incluye figuras geométricas y un menú interactivo.",
       learnings:
         "Visualizar ayuda a conectar la abstracción matemática con el comportamiento de un sistema físico.",
+      caseStudy: {
+        objectives:
+          "Calcular la posición del efector a partir de los ángulos articulares, resolver el problema inverso y representar trayectorias geométricas en el espacio.",
+        details: [
+          {
+            title: "Modelo e implementación",
+            text: "Funciones en Octave separan las matrices de Denavit-Hartenberg, los cálculos de cinemática, la definición de puntos, la generación de trayectorias y el dibujo del robot. La ejecución por consola y el menú gráfico permiten explorar cuadrados, triángulos, círculos y el logo de la UTN.",
+          },
+        ],
+        validation:
+          "El repositorio documenta la ejecución de las simulaciones. No aporta una suite automatizada ni validación en un brazo físico; la visualización permite explorar el modelo, sin certificar precisión mecánica.",
+        status:
+          "Proyecto académico de simulación en Octave. El alcance es matemático y visual; no implica control de un robot industrial real.",
+      },
     },
   },
   experience: {
     bagnus: {
-      role: "Software Engineer · Proyecto freelance",
-      text: "De los procesos de un taller a una plataforma de gestión. Software cerca de las personas que lo usan.",
+      role: "Software Engineer · Práctica Profesional Supervisada",
+      text: "PPS universitaria: digitalización de procesos y desarrollo de un sistema interno para gestionar clientes, maquinaria y trazabilidad del ciclo de reparación.",
+      date: "Septiembre de 2026 — noviembre de 2026",
     },
     libellula: {
       role: "Backend Software Engineer · Italia",
-      text: "Software CAD/CAM, nesting y soporte a clientes. Una mirada a la tecnología desde la manufactura.",
+      text: "Desarrollo de software CAD/CAM para la industria metalmecánica en Italia, refactorización de componentes backend, algoritmos de nesting y soporte a clientes.",
+      date: "Julio de 2023 — diciembre de 2023",
+      focus: "Software aplicado a la manufactura",
     },
     mercadolibre: {
       role: "Ssr Backend Software Engineer",
-      text: "Microservicios con Java y Spring Boot, observabilidad y operación de sistemas en producción.",
+      text: "Ingeniería backend con Java y Spring Boot: microservicios, sistemas distribuidos de alta concurrencia, observabilidad y operación en producción.",
+      date: "Septiembre de 2021 — enero de 2023",
     },
     municipality: {
       role: "Software Engineer",
-      text: "Sistemas con C#/.NET y SQL Server, integración continua y trabajo con proveedores.",
+      text: "Aplicaciones empresariales y sistemas de gestión pública con C#/.NET y SQL Server. Integración de sistemas, integración continua, colaboración técnica y trabajo con proveedores.",
+      date: "Agosto de 2016 — marzo de 2021",
     },
     iveco: {
-      role: "Pasantía de Ingeniería · ICT",
-      text: "Primer contacto con la industria: automatización de datos regulatorios y SQL Server.",
+      role: "ICT Engineering Intern",
+      text: "Desarrollo y mantenimiento de aplicaciones internas y gestión de datos en un entorno industrial automotriz. Automatización de datos regulatorios y trabajo con SQL Server.",
+      date: "Agosto de 2012 — enero de 2014",
+      focus: "El inicio de mi vínculo con la industria",
     },
   },
   curiosities: {
@@ -335,5 +482,17 @@ export const es = {
       title: "Un puente con Italia.",
       text: "Soy argentino e italiano. Vivir y trabajar en Italia me abrió a otras culturas y me enseñó a construir vínculos entre mundos distintos.",
     },
+  },
+  seo: {
+    title:
+      "Marcio Bagnus | Software Engineer · Industrial Software & Applied AI",
+    description:
+      "Ingeniero en Sistemas con más de 8 años en ingeniería de software, C#/.NET, Java e integración de sistemas. Orientado al software industrial y la IA aplicada.",
+    privacyTitle: "Privacidad y métricas · Marcio Bagnus",
+    privacyDescription:
+      "Cómo se gestionan la privacidad, las preferencias de idioma y las métricas en el sitio de Marcio Bagnus.",
+    notFoundTitle: "Página no encontrada · Marcio Bagnus",
+    notFoundDescription:
+      "Volvé al portfolio de Marcio Bagnus para conocer sus proyectos y experiencia.",
   },
 };

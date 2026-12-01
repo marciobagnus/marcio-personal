@@ -18,8 +18,6 @@ export function HomeContent() {
           <h1>
             {h.hero.title[0]}
             <br />
-            {h.hero.title[1]}
-            <br />
             <span>
               {h.hero.emphasis[0]}
               <br />
@@ -30,6 +28,15 @@ export function HomeContent() {
             {h.hero.professionalSummary}
           </p>
           <p className="hero-intro">{h.hero.intro}</p>
+          <ul
+            className="hero-technologies"
+            aria-label={h.hero.professionalSummary}
+          >
+            {h.hero.technologies.map((technology) => (
+              <li key={technology}>{technology}</li>
+            ))}
+          </ul>
+          <p className="hero-mobility">{h.hero.mobility}</p>
           <div className="hero-actions">
             <TrackedLink
               className="button button-dark"
@@ -37,22 +44,39 @@ export function HomeContent() {
               event="navigation_click"
               properties={{ target: "projects_hero" }}
             >
-              {h.hero.projects} <Arrow />
+              {h.hero.projects}
             </TrackedLink>
             <TrackedLink
               className="quiet-link"
-              href="#sobre-mi"
+              href="#recorrido"
               event="navigation_click"
-              properties={{ target: "about_hero" }}
+              properties={{ target: "experience_hero" }}
             >
-              {h.hero.about} <span>↓</span>
+              {h.hero.about}
+            </TrackedLink>
+          </div>
+          <div className="hero-links">
+            <TrackedLink
+              href={profile.github}
+              target="_blank"
+              rel="noopener"
+              event="outbound_click"
+              properties={{ target: "github_profile", placement: "hero" }}
+            >
+              GitHub
+            </TrackedLink>
+            <TrackedLink
+              href="#contacto"
+              event="contact_click"
+              properties={{ channel: "section", placement: "hero" }}
+            >
+              {h.hero.contact}
             </TrackedLink>
           </div>
         </div>
         <div className="hero-visual">
           <div className="visual-heading">
             <span>{h.hero.visualHeading}</span>
-            <span>FIG. 01</span>
           </div>
           <div className="human-diagram">
             <div className="orbit orbit-one" />
@@ -131,20 +155,42 @@ export function HomeContent() {
             <p>{h.about.paragraphs[1]}</p>
           </div>
           <blockquote>{h.about.quote}</blockquote>
+          <p className="about-philosophy">{h.about.philosophy}</p>
           <div className="about-facts">
-            <div>
-              <strong>{h.about.facts[0].title}</strong>
-              <span>{h.about.facts[0].text}</span>
-            </div>
-            <div>
-              <strong>{h.about.facts[1].title}</strong>
-              <span>{h.about.facts[1].text}</span>
-            </div>
-            <div>
-              <strong>{h.about.facts[2].title}</strong>
-              <span>{h.about.facts[2].text}</span>
-            </div>
+            {h.about.facts.map((fact) => (
+              <div key={fact.title}>
+                <strong>{fact.title}</strong>
+                <span>{fact.text}</span>
+              </div>
+            ))}
           </div>
+        </div>
+      </section>
+      <section
+        className="section container expertise-section"
+        id="competencias"
+        aria-labelledby="expertise-title"
+      >
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">{h.expertise.eyebrow}</p>
+            <h2 id="expertise-title">
+              {h.expertise.title}
+              <br />
+              <span>{h.expertise.emphasis}</span>
+            </h2>
+          </div>
+          <p>{h.expertise.intro}</p>
+        </div>
+        <div className="expertise-grid">
+          {h.expertise.areas.map((area) => (
+            <article key={area.title}>
+              <p className="expertise-status">{area.status}</p>
+              <h3>{area.title}</h3>
+              <p>{area.text}</p>
+              <p className="expertise-evidence">{area.evidence}</p>
+            </article>
+          ))}
         </div>
       </section>
       <section className="projects-section section" id="proyectos">
@@ -204,14 +250,45 @@ export function HomeContent() {
         <div className="timeline">
           {experience.map((e) => (
             <article key={e.company}>
-              <span className="timeline-date">{e.date}</span>
+              <span className="timeline-date">
+                {copy.experience[e.id].date}
+              </span>
               <div>
                 <h3>{e.company}</h3>
                 <span className="timeline-role">
                   {copy.experience[e.id].role}
                 </span>
                 <p>{copy.experience[e.id].text}</p>
+                {"focus" in copy.experience[e.id] && (
+                  <p className="timeline-focus">
+                    {(copy.experience[e.id] as { focus: string }).focus}
+                  </p>
+                )}
               </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section
+        className="section container education-section"
+        id="formacion"
+        aria-labelledby="education-title"
+      >
+        <div className="section-side">
+          <p className="eyebrow">{h.education.eyebrow}</p>
+          <h2 id="education-title">
+            {h.education.title}
+            <br />
+            <span>{h.education.emphasis}</span>
+          </h2>
+        </div>
+        <div className="education-list">
+          {h.education.degrees.map((degree) => (
+            <article key={degree.title}>
+              <p className="education-status">{degree.status}</p>
+              <h3>{degree.title}</h3>
+              <p className="education-institution">{h.education.institution}</p>
+              <p>{degree.text}</p>
             </article>
           ))}
         </div>
@@ -307,12 +384,15 @@ export function HomeContent() {
           <h2>
             {h.contact.title[0]}
             <br />
-            {h.contact.title[1]}
-            <br />
             <em>{h.contact.emphasis}</em>
           </h2>
           <div>
             <p>{h.contact.intro}</p>
+            <ul className="contact-availability">
+              <li>{h.contact.location}</li>
+              <li>{h.contact.citizenship}</li>
+              <li>{h.contact.mobility}</li>
+            </ul>
             <TrackedLink
               className="contact-mail"
               href={`mailto:${profile.email}`}

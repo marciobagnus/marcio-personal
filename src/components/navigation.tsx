@@ -1,14 +1,15 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Arrow } from "./icons";
 import { TrackedLink } from "./tracked-link";
 import { useLanguage } from "./language-provider";
 import { LanguageSwitch } from "./language-switch";
 const links = [
   ["about", "sobre-mi"],
+  ["expertise", "competencias"],
   ["projects", "proyectos"],
   ["journey", "recorrido"],
+  ["education", "formacion"],
   ["personal", "lado-b"],
 ] as const;
 export function Navigation() {
@@ -44,7 +45,7 @@ export function Navigation() {
             properties={{ channel: "section", placement: "nav" }}
             onClick={() => setOpen(false)}
           >
-            {copy.navigation.contact} <Arrow diagonal />
+            {copy.navigation.contact}
           </TrackedLink>
         </nav>
         <div className="header-controls">

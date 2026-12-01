@@ -1,4 +1,4 @@
-import { profile } from "@/content/profile";
+import { es } from "@/content/i18n/es";
 const rawUrl = process.env.NEXT_PUBLIC_SITE_URL;
 function resolveSiteUrl() {
   if (!rawUrl) return null;
@@ -17,4 +17,4 @@ export const isIndexable =
     : process.env.NODE_ENV === "production");
 export const absoluteUrl = (path: string) =>
   siteUrl ? new URL(path, siteUrl).toString() : path;
-export const baseTitle = `${profile.name} · Backend Software Engineer`;
+export const baseTitle = es.seo.title;

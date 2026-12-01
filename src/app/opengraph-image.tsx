@@ -1,13 +1,13 @@
 import { ImageResponse } from "next/og";
 export const alt =
-  "Marcio Bagnus · Backend Software Engineer. Ingeniería con mirada humana.";
+  "Marcio Bagnus · Software Engineer · Industrial Software & Applied AI. Ingeniería con mirada humana.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default function Image() {
   return new ImageResponse(
     <div
       style={{
-        background: "#f3f1e7",
+        background: "#f5f3eb",
         color: "#262d24",
         width: "100%",
         height: "100%",
@@ -42,8 +42,17 @@ export default function Image() {
             letterSpacing: -4,
           }}
         >
-          <span>Backend</span>
-          <span style={{ color: "#a84227" }}>Software Engineer.</span>
+          <span>Software Engineer.</span>
+          <span
+            style={{
+              color: "#a84227",
+              fontSize: 46,
+              letterSpacing: -2,
+              marginTop: 14,
+            }}
+          >
+            Industrial Software · Applied AI
+          </span>
         </div>
         <span style={{ fontSize: 30, marginTop: 24 }}>
           Ingeniería con mirada humana.
@@ -59,7 +68,7 @@ export default function Image() {
         }}
       >
         <span>Marcio Bagnus</span>
-        <span>Java · Go · .NET · Ex Mercado Libre</span>
+        <span>C#/.NET · Java/Spring Boot · 8+ años</span>
       </div>
     </div>,
     size,

@@ -1,6 +1,6 @@
 # Marcio Bagnus · Ingeniería con mirada humana
 
-Sitio personal en español e inglés, construido con **Next.js 16.4.2, React 19.3.1 y TypeScript**. Preparado para desplegar en Vercel. La marca conecta ingeniería, personas e industria sin atribuir experiencia gerencial que no esté acreditada.
+Sitio personal en español e inglés, construido con **Next.js 16.4.6, React 19.3.1 y TypeScript**. Preparado para desplegar en Vercel. El posicionamiento conecta ingeniería de software, software industrial e inteligencia artificial aplicada, con una base backend consolidada y formación en IA explícitamente en curso.
 
 ## Ejecutar
 
@@ -25,10 +25,10 @@ npm start
 
 ## Qué incluye
 
-- Home responsive: presentación, sobre mí, recorrido, proyectos, Lado B y contacto.
+- Home responsive: presentación, sobre mí, competencias y dirección profesional, proyectos, experiencia, formación, Lado B y contacto.
 - Filtros de proyectos y cinco casos con URL propia, generados estáticamente.
 - GitHub y LinkedIn reales; contacto por email y botón para copiarlo.
-- Proyectos públicos: Bagnus Platform, LOOMARQ, Quasar, ESP32 · Servidor web IoT y Cinemática de Robots.
+- Proyectos en orden editorial: Bagnus Platform, ESP32 · Monitoreo y control, Simulación de un brazo robótico, Quasar y LOOMARQ. Sus cinco slugs públicos se conservan.
 - Quasar: challenge técnico en Go para la postulación a Mercado Libre, con reconstrucción de mensajes y ubicación por trilateración.
 - Arte vectorial/CSS propio. Las ilustraciones de proyectos son conceptuales; no se presentan como capturas reales.
 - Tipografía local por Fontsource; no hay llamadas a Google Fonts desde los visitantes.
@@ -49,6 +49,7 @@ src/
     i18n/               # Diccionarios es/en tipados y combinación con datos comunes
   lib/
     site.ts             # Dominio canónico y política de indexación
+    metadata.ts         # Títulos y descripciones por ruta y preferencia ES/EN
     analytics/
       core.ts           # Contratos de eventos y saneamiento puro
       client.ts         # Adaptadores para GA4/Vercel y atribución de sesión
@@ -61,11 +62,47 @@ tests/
   language.test.ts      # Preferencias, traducciones y conservación de datos comunes
 ```
 
-Las rutas, metadatos y datos estructurados siguen en Server Components. Las vistas compartidas de portada, proyectos, privacidad y 404 consumen la preferencia mediante componentes cliente, que también generan HTML inicial en español durante el build. No hay base de datos ni dependencia de GitHub en runtime: un cambio en la visibilidad de un repo no rompe el sitio. Para sumar proyectos, editá los datos comunes en `src/content/projects.ts` y sus textos en ambos diccionarios de `src/content/i18n/`; para modificar fechas, empresas o contacto, usá `src/content/profile.ts`.
+Las rutas, metadatos iniciales y datos estructurados siguen en Server Components. Las vistas compartidas de portada, proyectos, privacidad y 404 consumen la preferencia mediante componentes cliente, que también generan HTML inicial en español durante el build. No hay base de datos ni dependencia de GitHub en runtime: un cambio en la visibilidad de un repo no rompe el sitio. Para sumar proyectos, editá los datos comunes en `src/content/projects.ts` y sus textos en ambos diccionarios de `src/content/i18n/`; para modificar fechas, empresas o contacto, usá `src/content/profile.ts` y las etiquetas de fecha en ambos idiomas.
+
+## Criterio editorial y evidencia
+
+Se reutilizan HomeContent, Navigation, Projects, ProjectContent, ProjectArt y LanguageProvider. Competencias y formación son secciones del componente existente, con bordes, espaciado, colores y tipografías de la identidad original. Lado B conserva sus seis historias y reduce el tamaño de sus ilustraciones. No se agregan librerías, imágenes de stock ni capturas simuladas.
+
+- La experiencia consolidada en backend, arquitectura e integración es la base del perfil. La IA se presenta como carrera en curso; Industry 4.0, como dirección de especialización. Los intereses no se convierten en competencias profesionales acreditadas.
+- La cronología usa los datos proporcionados por el titular. Máquinas Bagnus corresponde a la PPS de septiembre a noviembre de 2026. Se diferencian Ingeniería graduada y Licenciatura en IA en curso, sin inventar fechas académicas.
+- [Bagnus Platform](https://github.com/marciobagnus/bagnus-platform/blob/main/README.md) documenta la PPS, el piloto, el monolito modular, las tecnologías y los módulos. Su [documentación del flujo](https://github.com/marciobagnus/bagnus-platform/blob/main/docs/SIMPLIFIED_REPAIR_WORKFLOW.md) sustenta las decisiones de trazabilidad y las pruebas. La demo enlazada requiere login; no se publican credenciales.
+- [ESP32](https://github.com/marciobagnus/esp32-iot-web-server/blob/main/README.md) explicita la recuperación del trabajo académico de 2024, la validación en hardware pendiente y el conflicto del GPIO 23.
+- [Robótica](https://github.com/marciobagnus/proyecto_robotica/blob/main/README.md) documenta Octave, cinemática y trayectorias. No se atribuyen pruebas en un robot físico ni una suite automatizada.
+- [Quasar](https://github.com/marciobagnus/quasar/blob/main/README.md) sustenta Go, la API REST, los algoritmos y la organización por capas. El despliegue histórico y los tests pendientes se explicitan; no se enlaza Heroku como demo actual.
+- LOOMARQ mantiene sus enlaces reales y se presenta como iniciativa emprendedora exploratoria. El conector de GitHub no permitió leer su README (404), aunque el enlace público y el sitio respondieron por HTTP. No se agregan afirmaciones sobre su stack o resultados.
+
+Cada caso usa el mismo componente y contenido `caseStudy` en ambos diccionarios. Las secciones técnicas adicionales se renderizan solo cuando hay información: LOOMARQ no recibe arquitectura inventada. Para incorporar un futuro proyecto basta con agregar sus datos y textos cuando exista una implementación verificable. El proyecto industrial planificado no tiene registro, ruta ni caso público.
+
+Pendientes de contenido: incorporar un CV actualizado dentro del repositorio si se desea ofrecer su descarga; documentar arquitectura y validación de LOOMARQ cuando estén disponibles; añadir demostraciones reales de ESP32 y robótica después de validarlas. No hay enlaces a CV inexistentes ni métricas de impacto inventadas.
+
+La validación detectó avisos de seguridad en Next.js 16.4.2. Se actualizó únicamente el parche del framework a 16.4.6 y su lockfile, sin cambiar React, TypeScript ni agregar dependencias. Los [avisos oficiales](https://github.com/vercel/next.js/security/advisories/GHSA-7qx7-33qx-rqx2) incluyen versiones corregidas. No se modifica la configuración de despliegue en Vercel ni la política de canonical/indexación.
+
+Archivos afectados:
+
+- Contenidos: `src/content/profile.ts`, `src/content/projects.ts`, `src/content/i18n/es.ts` y `src/content/i18n/en.ts`.
+- Interfaz reutilizada: `src/components/home-content.tsx`, `navigation.tsx`, `project-content.tsx`, `language-provider.tsx` y `src/app/globals.css`.
+- SEO: `src/app/layout.tsx`, `opengraph-image.tsx`, `privacidad/page.tsx`, `proyectos/[slug]/page.tsx` y `src/lib/site.ts`. El único módulo nuevo de aplicación es `src/lib/metadata.ts`.
+- Validación y mantenimiento: `tests/language.test.ts`, `scripts/verify-build.mjs`, `package.json`, `package-lock.json` y este README.
+
+Validación de esta revisión:
+
+- `npm test`: 10 pruebas aprobadas, incluidas las guardas de traducción, identificadores de proyectos y metadatos por idioma/ruta.
+- `npm run typecheck`, `npm run build` y `npm run verify:build`: correctos. Las cinco rutas de casos se generan estáticamente y sus enlaces internos se conservan.
+- Prettier: todos los archivos de esta revisión cumplen el formato. El chequeo del repositorio completo detectó 13 archivos preexistentes sin formato; no se reformatearon archivos ajenos al cambio. No hay script de ESLint configurado.
+- Chrome headless sobre el build de producción: 27 comprobaciones aprobadas. Portada ES/EN en 320, 390, 768, 1024, 1280 y 1440 px sin desbordes horizontales; menú mediante teclado, ancla de competencias, filtros conservados al cambiar idioma, portapapeles real, cinco casos en ambos idiomas, enlaces al siguiente proyecto, navegación cliente a privacidad, 404 y metadatos coherentes. Sin errores de consola o excepciones de JavaScript registrados.
+- Verificación HTTP: home, privacidad, cinco casos, robots y sitemap responden 200; una ruta inexistente responde 404. La imagen Open Graph responde PNG y fue revisada visualmente. GitHub, LinkedIn, LOOMARQ y el piloto responden por HTTP; el piloto redirige al login. Esto no certifica funciones internas de servicios externos.
+- `npm audit --omit=dev`: 0 vulnerabilidades. `git diff --check`: sin errores de espacios.
+
+La prueba de navegador detectó una actualización tardía del título por Next.js después de hidratar. La preferencia de idioma ahora reconcilia los valores del head cuando cambian y desconecta su observador al cambiar de ruta o desmontarse. No modifica canonical, robots ni scripts. Las capturas y el informe de la sesión están en `.next/portfolio-qa/` (temporales; un nuevo build puede eliminarlos). El navegador y servidor de prueba se cierran al finalizar; no se realizaron commits, pushes ni despliegues.
 
 ## Idiomas
 
-El selector ES/EN es un grupo de botones con `aria-pressed`, etiquetas en sus respectivos idiomas, foco visible y anuncio del idioma activo. Funciona con Tab, Enter y Espacio, también con el menú móvil abierto. Ambas versiones usan la misma implementación; no hay rutas `/en`, parámetros de idioma ni metadatos ingleses.
+El selector ES/EN es un grupo de botones con `aria-pressed`, etiquetas en sus respectivos idiomas, foco visible y anuncio del idioma activo. Funciona con Tab, Enter y Espacio, también con el menú móvil abierto. Ambas versiones usan la misma implementación; no hay rutas `/en` ni parámetros de idioma. Al cambiar de idioma también se actualizan el título, la descripción, Open Graph y Twitter en el navegador según la ruta actual. El HTML estático y las tarjetas sociales generadas siguen teniendo al español como fuente SEO; el inglés no tiene URLs indexables propias ni una tarjeta social separada. No se declara `hreflang` hacia páginas inexistentes.
 
 `es.ts` define la estructura de los textos y `en.ts` debe cumplir el mismo tipo. Los slugs, categorías internas, fechas, empresas, tecnologías y URLs se mantienen en los archivos comunes; solo los campos editoriales y las etiquetas se traducen. Los nombres propios de empresas y proyectos se conservan; los títulos descriptivos se adaptan. El lema se adapta como **“Engineering with heart”**, una forma natural de expresar la sensibilidad humana de la ingeniería.
 
