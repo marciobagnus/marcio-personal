@@ -82,8 +82,8 @@ export const es = {
       title: "Del problema",
       emphasis: "a algo concreto.",
       note: [
-        "Industria, hardware y backend.",
-        "Problemas reales, decisiones concretas.",
+        "Industria, backend y formación en IA.",
+        "Cada proyecto, con su contexto y alcance.",
       ],
       more: "Más experimentos, código y aprendizaje.",
       github: "Mi perfil en GitHub",
@@ -135,8 +135,9 @@ export const es = {
         {
           title: "Artificial Intelligence",
           status: "Formación universitaria en curso",
-          text: "Licenciatura en Inteligencia Artificial en la UTN-FRC. Interés en aprendizaje automático, visión artificial y su aplicación a problemas de producción.",
-          evidence: "Formación académica en desarrollo",
+          text: "Licenciatura en Inteligencia Artificial en la UTN-FRC. Trabajos grupales de procesamiento de imágenes con Fiji / ImageJ y de NLP y Machine Learning con Orange Data Mining, Voyant Tools y AntConc. Segmentación, medición en píxeles, TF-IDF, SBERT y evaluación experimental.",
+          evidence:
+            "Formación académica en curso · trabajos integradores grupales",
         },
         {
           title: "Industry 4.0",
@@ -174,6 +175,7 @@ export const es = {
       Backend: "Backend",
       IoT: "IoT",
       Exploración: "Exploración",
+      "IA académica": "IA académica",
     },
     count: "proyectos",
     caseLink: "Ver caso:",
@@ -187,20 +189,21 @@ export const es = {
     Trilateración: "Trilateración",
     Robótica: "Robótica",
     Simulación: "Simulación",
+    "Visión artificial": "Visión artificial",
+    "Metrología en píxeles": "Metrología en píxeles",
   },
   projectPage: {
     back: "← Todos los proyectos",
     illustration: "Ilustración conceptual del proyecto.",
     sections: ["El problema", "El enfoque", "Lo que me llevo"],
     repo: "Explorar el repositorio",
-    private:
-      "El código de este proyecto es privado. Podemos conversar sobre su enfoque.",
     website: "Abrir sitio / demo",
     contact: "Conversemos",
     next: "SEGUIR EXPLORANDO",
     objectives: "Objetivos y requerimientos",
     validation: "Testing y validación",
     status: "Estado actual",
+    unavailable: "Repositorio público no disponible por el momento.",
   },
   art: {
     api: "GO / API REST",
@@ -215,6 +218,11 @@ export const es = {
     quasar: "Tres señales. Un punto de encuentro.",
     esp32: "Un navegador. Un mundo físico.",
     robot: "3 GDL / infinitas preguntas",
+    vision: "Observar. Separar. Medir.",
+    nlp: "Del texto a una categoría.",
+    text: "TEXTO",
+    vectors: "VECTORES",
+    classification: "CLASE",
   },
   footer: {
     made: "Hecho con criterio. Y curiosidad.",
@@ -421,6 +429,72 @@ export const es = {
           "Proyecto académico de simulación en Octave. El alcance es matemático y visual; no implica control de un robot industrial real.",
       },
     },
+    "computer-vision-metrology": {
+      title: "Computer Vision & Optical Metrology",
+      eyebrow: "IA ACADÉMICA · UTN-FRC",
+      year: "Trabajo integrador grupal",
+      summary:
+        "Detección, segmentación, conteo y medición geométrica de objetos con Fiji / ImageJ. Un trabajo grupal de procesamiento digital de imágenes, con resultados acotados a una imagen estática.",
+      challenge:
+        "Trabajo práctico integrador grupal de {year} para la Licenciatura en Inteligencia Artificial de la UTN-FRC. El problema: identificar y separar los objetos de una imagen para contarlos y caracterizar su geometría, considerando las condiciones fotométricas y los parámetros de procesamiento.",
+      approach:
+        "El trabajo combina diagnóstico fotométrico y análisis de histogramas con conversión a escala de grises, comparación de filtros de mediana y gaussianos, corrección de contraste mediante CLAHE y segmentación por Otsu. Las operaciones morfológicas, Fill Holes, Opening y Watershed permiten estudiar la separación de objetos antes de medirlos en Fiji / ImageJ.",
+      learnings:
+        "Los parámetros de preprocesamiento y segmentación condicionan el conteo y la geometría extraída. Comparar alternativas y documentar las condiciones del experimento es parte de la reproducibilidad. Un resultado sobre una imagen concreta necesita validación adicional antes de extrapolarse a otros escenarios.",
+      caseStudy: {
+        objectives:
+          "Detectar, segmentar y contar objetos; extraer área, perímetro, centroide y circularidad; y comparar experimentalmente filtros, umbrales y parámetros. El alcance es un estudio académico grupal realizado con Fiji / ImageJ.",
+        details: [
+          {
+            title: "Resultados documentados y unidades",
+            text: "Sobre la imagen original de 1200 × 1600 píxeles se detectaron los 12 objetos presentes, con una circularidad promedio de 0,905. Las medidas se expresan en píxeles: área en px², perímetro y coordenadas del centroide en px. La circularidad es adimensional. Estos resultados describen esa imagen y esa configuración, sin establecer precisión física ni rendimiento generalizable.",
+          },
+          {
+            title: "Aplicaciones potenciales",
+            text: "Las técnicas estudiadas pueden servir como base para explorar inspección visual, conteo de componentes, metrología y control de calidad industrial. Llevarlas a esos contextos requeriría calibración, imágenes representativas de las condiciones de operación y validación adicional.",
+          },
+        ],
+        validation:
+          "Se compararon filtros, umbrales y parámetros sobre una imagen estática específica. La evaluación experimental y la reproducibilidad se limitan a ese escenario; no hay evidencia aquí de validación sobre una línea de producción, de calibración a unidades físicas ni de rendimiento en imágenes nuevas.",
+        status:
+          "Trabajo práctico integrador grupal de 2026, en el marco de la Licenciatura en Inteligencia Artificial de la UTN-FRC. Herramientas utilizadas: Fiji / ImageJ. El alcance publicado es académico, con mediciones en píxeles sobre la imagen estudiada.",
+      },
+    },
+    "nlp-ticket-classification": {
+      title: "Intelligent Ticket Classification",
+      eyebrow: "IA ACADÉMICA · UTN-FRC",
+      year: "Trabajo integrador grupal",
+      summary:
+        "Clasificación de tickets bancarios mediante NLP, representaciones vectoriales y aprendizaje automático. Trabajo grupal sobre un corpus de 1.000 registros, con auditoría de sus limitaciones metodológicas.",
+      challenge:
+        "Trabajo práctico integrador grupal de {year} para la Licenciatura en Inteligencia Artificial de la UTN-FRC. El desafío fue estudiar la clasificación automática de tickets bancarios a partir de su texto, sobre un corpus de 1.000 registros.",
+      approach:
+        "El trabajo aborda preprocesamiento y lematización, representación mediante TF-IDF y embeddings contextuales con SBERT, y clasificación con Naive Bayes y regresión logística. Orange Data Mining, Voyant Tools y AntConc fueron las herramientas utilizadas para el análisis y la experimentación.",
+      learnings:
+        "La calidad del corpus y el diseño de la evaluación importan tanto como el clasificador. Auditar duplicados y analizar errores ayuda a interpretar las métricas y a reconocer qué conclusiones permite sostener un experimento académico.",
+      caseStudy: {
+        objectives:
+          "Explorar la representación y clasificación de texto, el balanceo de clases y la validación cruzada estratificada. Evaluar el comportamiento mediante matrices de confusión, Precision, Recall y F1 Score, acompañando las métricas con auditoría y análisis de errores.",
+        details: [
+          {
+            title: "Representación y experimentación",
+            text: "TF-IDF y SBERT ofrecen representaciones distintas del texto para estudiar la clasificación. Se trabajó con Naive Bayes y regresión logística, junto con balanceo de clases y validación cruzada estratificada. El análisis del corpus y de los errores complementa la comparación experimental.",
+          },
+          {
+            title: "Limitaciones metodológicas",
+            text: "El corpus contiene registros duplicados y la evaluación presenta un posible riesgo de fuga de información. Si textos equivalentes aparecen en distintos pliegues, las métricas pueden resultar optimistas. Los resultados se interpretan dentro del experimento; los porcentajes de acierto no constituyen evidencia de rendimiento generalizable.",
+          },
+          {
+            title: "Aplicaciones potenciales",
+            text: "El enfoque puede orientar exploraciones de clasificación de incidentes, tickets de mantenimiento y documentación técnica. Una evaluación futura debería revisar los duplicados y su distribución entre pliegues, evitar que el entrenamiento acceda a información de evaluación y contrastar el comportamiento con datos independientes.",
+          },
+        ],
+        validation:
+          "Se utilizaron validación cruzada estratificada, matrices de confusión y métricas Precision, Recall y F1 Score, junto con auditoría y análisis de errores. La presencia de duplicados y el posible riesgo de fuga de información limitan las conclusiones. No se publican porcentajes como promesa de desempeño fuera del corpus estudiado.",
+        status:
+          "Trabajo práctico integrador grupal de 2026, en el marco de la Licenciatura en Inteligencia Artificial de la UTN-FRC. Se presenta como experiencia académica de NLP y Machine Learning; el corpus y los documentos privados del grupo no se distribuyen desde este sitio.",
+      },
+    },
   },
   experience: {
     bagnus: {
@@ -494,5 +568,38 @@ export const es = {
     notFoundTitle: "Página no encontrada · Marcio Bagnus",
     notFoundDescription:
       "Volvé al portfolio de Marcio Bagnus para conocer sus proyectos y experiencia.",
+  },
+  pipelines: {
+    vision: {
+      title: "Pipeline de procesamiento",
+      caption:
+        "Diagrama conceptual de las etapas estudiadas. Los filtros y parámetros se compararon experimentalmente; este esquema no es una captura de resultados ni una validación en imágenes nuevas.",
+      steps: [
+        {
+          title: "Diagnóstico",
+          text: "Fotometría, histogramas y escala de grises.",
+        },
+        {
+          title: "Acondicionamiento",
+          text: "Filtros de mediana y gaussianos; contraste con CLAHE.",
+        },
+        {
+          title: "Segmentación",
+          text: "Umbral de Otsu y evaluación de parámetros.",
+        },
+        {
+          title: "Separación",
+          text: "Morfología, Fill Holes, Opening y Watershed.",
+        },
+        {
+          title: "Medición",
+          text: "Área, perímetro, centroide y circularidad en el dominio de píxeles.",
+        },
+        {
+          title: "Evaluación",
+          text: "Comparación experimental y reproducibilidad sobre una imagen estática.",
+        },
+      ],
+    },
   },
 };

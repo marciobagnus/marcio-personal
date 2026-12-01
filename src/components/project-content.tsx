@@ -3,6 +3,7 @@ import Link from "next/link";
 import { projects, type Project } from "@/content/projects";
 import { localizeProject } from "@/content/i18n/localize";
 import { ProjectArt } from "./project-art";
+import { ProjectPipeline } from "./project-pipeline";
 import { Arrow } from "./icons";
 import { TrackedLink } from "./tracked-link";
 import { useLanguage } from "./language-provider";
@@ -44,11 +45,14 @@ export function ProjectContent({ project }: { project: Project }) {
       <ProjectArt kind={p.visual} large />
       <p className="art-disclaimer">{copy.projectPage.illustration}</p>
       <div className="case-content">
-        {sections.map(({ title, text }) => (
+        {sections.map(({ title, text }, index) => (
           <section key={title}>
             <div>
               <h2>{title}</h2>
               <p>{text}</p>
+              {index === 2 && p.pipeline && (
+                <ProjectPipeline kind={p.pipeline} />
+              )}
             </div>
           </section>
         ))}
@@ -65,7 +69,7 @@ export function ProjectContent({ project }: { project: Project }) {
               {copy.projectPage.repo}
             </TrackedLink>
           ) : (
-            <p>{copy.projectPage.private}</p>
+            <p>{copy.projectPage.unavailable}</p>
           )}
           {p.website && (
             <TrackedLink

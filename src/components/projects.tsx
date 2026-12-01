@@ -11,6 +11,7 @@ const filters = [
   "Industria",
   "Backend",
   "IoT",
+  "IA académica",
   "Exploración",
 ] as const;
 export function Projects() {
@@ -29,6 +30,7 @@ export function Projects() {
         {filters.map((f) => (
           <button
             key={f}
+            type="button"
             aria-pressed={filter === f}
             onClick={() => setFilter(f)}
           >
@@ -46,7 +48,14 @@ export function Projects() {
         {visible.map((project) => {
           const p = localizeProject(project, copy);
           return (
-            <article key={p.slug} className="project-card">
+            <article
+              key={p.slug}
+              className={
+                p.category === "IA académica"
+                  ? "project-card project-card-academic"
+                  : "project-card"
+              }
+            >
               <TrackedLink
                 href={`/proyectos/${p.slug}`}
                 event="project_open"

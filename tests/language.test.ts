@@ -52,6 +52,8 @@ test("metadata follows the selected language and route, including unknown cases"
       "/missing",
       "/proyectos/missing",
       "/proyectos/toString",
+      "/proyectos/deep-learning-image-classification",
+      "/proyectos/industrial-traceability-ai",
     ])
       assert.equal(
         getLocalizedMetadata(route, dictionary).title,
@@ -108,6 +110,7 @@ test("localised projects retain identifiers, dates, URLs and technology facts", 
         "website",
         "visual",
         "category",
+        "pipeline",
       ] as const)
         assert.equal(translated[key], project[key]);
       for (const tag of project.tags.filter(
@@ -126,5 +129,35 @@ test("localised projects retain identifiers, dates, URLs and technology facts", 
           translated.learnings,
       );
     }
+  }
+});
+
+test("only documented academic projects are published and their pipelines are localised", () => {
+  const academic = projects.filter(
+    (project) => project.category === "IA académica",
+  );
+  assert.deepEqual(
+    academic.map((project) => project.slug),
+    ["computer-vision-metrology", "nlp-ticket-classification"],
+  );
+  for (const project of academic) {
+    assert.equal(project.year, 2026);
+    assert.equal(project.github, undefined);
+    for (const dictionary of [es, en]) {
+      if (project.pipeline) {
+        const pipeline = dictionary.pipelines[project.pipeline];
+        assert.ok(pipeline.title && pipeline.caption);
+        assert.equal(pipeline.steps.length, 6);
+        assert.ok(pipeline.steps.every((step) => step.title && step.text));
+      }
+    }
+  }
+  for (const slug of [
+    "deep-learning-image-classification",
+    "industrial-traceability-ai",
+  ]) {
+    assert.ok(!projects.some((project) => project.slug === slug));
+    for (const dictionary of [es, en])
+      assert.ok(!Object.hasOwn(dictionary.projects, slug));
   }
 });
